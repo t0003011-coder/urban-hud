@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>URBAN RolePlay — Авторизация</title>
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+  <main class="auth-wrap">
+    <section class="auth-card" aria-live="polite">
+      <div class="brand"><span class="brand-mark"></span><span>URBAN <b>ROLEPLAY</b></span></div>
+      <div class="eyebrow" id="eyebrow">ДОБРО ПОЖАЛОВАТЬ</div>
+      <h1 id="heading">Вход в аккаунт</h1>
+      <p class="subtitle" id="subtitle">Введите пароль, чтобы продолжить игру.</p>
+
+      <div class="nickname-block">
+        <span class="field-caption">ИГРОВОЙ НИКНЕЙМ</span>
+        <div class="nickname" id="nickname">Загрузка...</div>
+      </div>
+
+      <form id="auth-form" autocomplete="off">
+        <label class="field" for="password">
+          <span id="password-caption">ПАРОЛЬ</span>
+          <input id="password" name="password" type="password" minlength="4" maxlength="20" placeholder="Введите пароль" autocomplete="new-password" required>
+        </label>
+        <label class="field hidden" id="repeat-wrap" for="repeat-password">
+          <span>ПОВТОРИТЕ ПАРОЛЬ</span>
+          <input id="repeat-password" name="repeat-password" type="password" minlength="4" maxlength="20" placeholder="Повторите пароль" autocomplete="new-password">
+        </label>
+        <div class="message" id="message" role="status"></div>
+        <button class="submit" id="submit" type="submit"><span id="submit-text">Войти</span><i></i></button>
+      </form>
+      <div class="footnote">Ваш пароль не отображается и не сохраняется в браузере.</div>
+    </section>
+  </main>
+  <script src="auth.js"></script>
+</body>
+</html>
