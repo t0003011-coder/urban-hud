@@ -1,0 +1,26 @@
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden}
+body{font-family:Arial,Helvetica,sans-serif;color:#f4f4f5;background:transparent}
+.auth-wrap{width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:12px}
+.auth-panel{width:390px;max-width:96vw;padding:30px 32px 22px;background:rgba(15,16,19,.96);border:1px solid rgba(255,255,255,.09);border-radius:13px;box-shadow:0 18px 55px rgba(0,0,0,.38)}
+.brand{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;letter-spacing:1.4px}
+.brand b{color:#ed2638;font-weight:700}
+.brand-mark{width:4px;height:23px;background:#ed2638;border-radius:3px}
+.eyebrow{margin-top:30px;color:#ed4351;font-size:10px;font-weight:700;letter-spacing:2px}
+h1{margin:9px 0 6px;font-size:25px;line-height:1.2;font-weight:700;letter-spacing:-.5px}
+.subtitle{margin:0;color:#96989f;font-size:13px;line-height:1.45}
+.nickname{display:flex;align-items:center;gap:9px;margin:22px 0 20px;padding:12px 13px;background:#202126;border:1px solid #2d2e34;border-radius:7px;font-size:13px;color:#e5e5e7;min-height:42px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nick-dot{flex:0 0 7px;width:7px;height:7px;border-radius:50%;background:#ed2638;box-shadow:0 0 0 3px rgba(237,38,56,.13)}
+label{display:block;margin:0 0 8px;color:#c9c9ce;font-size:12px;font-weight:600}
+input{display:block;width:100%;height:43px;margin:0 0 16px;padding:0 12px;color:#fff;background:#202126;border:1px solid #34353c;border-radius:6px;outline:none;font-size:13px}
+input:focus{border-color:#d83a49}
+input::placeholder{color:#777982}
+.message{min-height:16px;margin:0 0 9px;color:#f06a75;font-size:11px;line-height:1.4}
+.message.success{color:#8fd2a2}
+button{width:100%;height:44px;border:0;border-radius:6px;background:#e52c3d;color:white;font-size:13px;font-weight:700;cursor:pointer;transition:background .15s}
+button:hover{background:#f03b4c}
+button:disabled{opacity:.55;cursor:default}
+.foot{margin-top:22px;text-align:center;color:#62646d;font-size:9px;letter-spacing:1.3px}
+.foot span{padding:0 5px;color:#ed2638}
+.hidden{display:none!important}
+@media(max-height:520px){.auth-panel{padding-top:18px;padding-bottom:15px}.eyebrow{margin-top:16px}.nickname{margin:12px 0}}
