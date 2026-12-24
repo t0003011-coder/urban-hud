@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Документы персонажа</title>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0;user-select:none}
 html,body{height:100%;background:transparent;overflow:hidden;font-family:Arial,sans-serif;color:#1c1c24}
 #ui{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px}
 button{font:bold 14px Arial;padding:9px 18px;border:0;border-radius:6px;background:#2a2f3a;color:#fff;cursor:pointer}
-button.on{background:#8b1e2d}
 button:focus-visible{outline:2px solid #fff}
 .doc{display:none;position:relative;overflow:hidden;box-shadow:0 20px 50px #000a}
 .doc.on{display:block}
@@ -29,8 +29,7 @@ b{display:block;font:bold 15px "Courier New",monospace;text-transform:uppercase;
 .mrz{font:14px "Courier New",monospace;white-space:pre;margin-top:12px}
 .num{position:absolute;right:4px;top:200px;writing-mode:vertical-rl;font:bold 17px "Courier New",monospace;color:#a3202f}
 
-#license{width:560px;height:355px;border-radius:18px;padding:16px 20px;background:linear-gradient(135deg,#f5dbe2,#e8ecf6 50%,#f3d9e4)}
-#license{border:1px solid #fff9}
+#license{width:560px;height:355px;border-radius:18px;padding:16px 20px;background:linear-gradient(135deg,#f5dbe2,#e8ecf6 50%,#f3d9e4);border:1px solid #fff9}
 #license h2{letter-spacing:1px;border-bottom:2px solid #8b1e2d55;padding-bottom:4px;font-size:18px;color:#8b1e2d;margin-bottom:12px}
 #license .photo{width:140px;height:185px;flex:none}
 #license b{font-size:13px;margin-bottom:2px;min-height:15px}
@@ -39,118 +38,234 @@ b{display:block;font:bold 15px "Courier New",monospace;text-transform:uppercase;
 .cats span.yes{color:#111;background:#fff9}
 </style>
 </head>
+
 <body>
 <div id="ui">
-  <section class="doc on" id="passport">
+
+  <section class="doc" id="passport">
     <div class="page top">
       <h1>РОССИЙСКАЯ ФЕДЕРАЦИЯ</h1>
-      <div><small>Паспорт выдан</small><b data-f="issuedBy"></b></div>
+      <div>
+        <small>Паспорт выдан</small>
+        <b data-f="issuedBy"></b>
+      </div>
       <div class="row">
-        <div><small>Дата выдачи</small><b data-f="issueDate"></b></div>
-        <div><small>Код подразделения</small><b data-f="code"></b></div>
+        <div>
+          <small>Дата выдачи</small>
+          <b data-f="issueDate"></b>
+        </div>
+        <div>
+          <small>Код подразделения</small>
+          <b data-f="code"></b>
+        </div>
       </div>
     </div>
+
     <div class="page">
       <div class="row">
         <div class="photo">ФОТО</div>
         <div>
-          <small>Фамилия</small><b data-f="surname"></b>
-          <small>Имя</small><b data-f="name"></b>
-          <small>Отчество</small><b data-f="patronymic"></b>
+          <small>Фамилия</small>
+          <b data-f="surname"></b>
+
+          <small>Имя</small>
+          <b data-f="name"></b>
+
+          <small>Отчество</small>
+          <b data-f="patronymic"></b>
+
           <div class="row">
-            <div><small>Пол</small><b data-f="sex"></b></div>
-            <div><small>Дата рождения</small><b data-f="birth"></b></div>
+            <div>
+              <small>Пол</small>
+              <b data-f="sex"></b>
+            </div>
+            <div>
+              <small>Дата рождения</small>
+              <b data-f="birth"></b>
+            </div>
           </div>
-          <small>Место рождения</small><b data-f="birthPlace"></b>
+
+          <small>Место рождения</small>
+          <b data-f="birthPlace"></b>
         </div>
       </div>
+
       <div class="mrz">RP&lt;&lt;GAME&lt;DOCUMENT&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
     </div>
+
     <div class="num" data-f="number"></div>
   </section>
 
   <section class="doc" id="license">
     <h2>ВОДИТЕЛЬСКОЕ УДОСТОВЕРЕНИЕ</h2>
+
     <div class="row">
       <div class="photo">ФОТО</div>
+
       <div>
-        <small>1. Фамилия</small><b data-f="surname"></b>
-        <small>2. Имя, отчество</small><b data-f="fullName"></b>
-        <small>3. Дата и место рождения</small><b data-f="birthFull"></b>
+        <small>1. Фамилия</small>
+        <b data-f="surname"></b>
+
+        <small>2. Имя, отчество</small>
+        <b data-f="fullName"></b>
+
+        <small>3. Дата и место рождения</small>
+        <b data-f="birthFull"></b>
+
         <div class="row">
-          <div><small>4a. Выдано</small><b data-f="licIssue"></b></div>
-          <div><small>4b. Действует до</small><b data-f="licExpire"></b></div>
+          <div>
+            <small>4a. Выдано</small>
+            <b data-f="licIssue"></b>
+          </div>
+          <div>
+            <small>4b. Действует до</small>
+            <b data-f="licExpire"></b>
+          </div>
         </div>
-        <small>4c. Кем выдано</small><b data-f="licBy"></b>
-        <small>5. Номер</small><b data-f="licNumber"></b>
+
+        <small>4c. Кем выдано</small>
+        <b data-f="licBy"></b>
+
+        <small>5. Номер</small>
+        <b data-f="licNumber"></b>
       </div>
     </div>
+
     <div class="cats"></div>
   </section>
 
   <nav>
-    <button class="on" data-doc="passport">Паспорт</button>
-    <button data-doc="license">Права</button>
     <button id="close">Закрыть (Esc)</button>
   </nav>
+
 </div>
 
 <script>
-const $ = s => document.querySelectorAll(s);
+function showFromPawn(
+  type,
+  surname,
+  name,
+  patronymic,
+  birthplace,
+  issuer,
+  nickname,
+  catA,
+  catB,
+  catC,
+  catD
+) {
+  const isLicense = String(type || '').toLowerCase() === 'license';
 
-function showTab(id){
-  $('.doc').forEach(d => d.classList.toggle('on', d.id === id));
-  $('[data-doc]').forEach(b => b.classList.toggle('on', b.dataset.doc === id));
-}
+  const values = {
+    surname: surname || '',
+    name: name || '',
+    patronymic: patronymic || '',
+    fullName: [name, patronymic].filter(Boolean).join(' '),
+    birthPlace: birthplace || '',
+    birthFull: birthplace || '',
+    issuedBy: issuer || '',
+    licBy: issuer || '',
 
-// Вызывается из клиента: openDocs({...}, 'passport' | 'license')
-function openDocs(data, tab = 'passport'){
-  const d = Object.assign({}, demo, typeof data === 'string' && data ? JSON.parse(data) : data);
-  d.fullName = `${d.name || ''} ${d.patronymic || ''}`;
-  d.birthFull = `${d.birth || ''}, ${d.birthPlace || ''}`;
-  $('[data-f]').forEach(e => e.textContent = d[e.dataset.f] || '');
-  $('.photo').forEach(p => {
-    p.style.backgroundImage = d.photo ? `url("${d.photo}")` : '';
-    p.textContent = d.photo ? '' : 'ФОТО';
+    // Эти данные не приходят в текущем событии PWN.
+    issueDate: '',
+    code: '',
+    sex: '',
+    birth: '',
+    number: '',
+    licIssue: '',
+    licExpire: '',
+    licNumber: ''
+  };
+
+  document.querySelectorAll('[data-f]').forEach(element => {
+    const key = element.dataset.f;
+    element.textContent = values[key] || '';
   });
-  const have = d.categories || [];
-  document.querySelector('.cats').innerHTML = have.map(c => `<span class="yes">${c}</span>`).join('');
+
+  document.querySelectorAll('.photo').forEach(photo => {
+    photo.style.backgroundImage = '';
+    photo.textContent = 'ФОТО';
+  });
+
+  const categories = document.querySelector('.cats');
+
+  if (categories) {
+    categories.replaceChildren();
+
+    [
+      ['A', catA],
+      ['B', catB],
+      ['C', catC],
+      ['D', catD]
+    ].forEach(([label, enabled]) => {
+      if (enabled && String(enabled) !== '0') {
+        const item = document.createElement('span');
+        item.className = 'yes';
+        item.textContent = label;
+        categories.appendChild(item);
+      }
+    });
+  }
+
+  document.querySelectorAll('.doc').forEach(doc => {
+    doc.classList.toggle(
+      'on',
+      doc.id === (isLicense ? 'license' : 'passport')
+    );
+  });
+
   document.getElementById('ui').style.display = 'flex';
-  showTab(tab);
+
   fit();
 }
 
-function closeDocs(){
+function closeDocs() {
   document.getElementById('ui').style.display = 'none';
-  if (window.cef) cef.emit('docs:close'); // замените под свой CEF-плагин
+
+  if (
+    window.cef &&
+    typeof window.cef.emit === 'function'
+  ) {
+    window.cef.emit('urban:document:close');
+  }
 }
 
-function fit(){
-  document.getElementById('ui').style.zoom = Math.min(1, innerHeight / 720, innerWidth / 600);
+function fit() {
+  const ui = document.getElementById('ui');
+
+  if (ui) {
+    ui.style.zoom = Math.min(
+      1,
+      window.innerHeight / 720,
+      window.innerWidth / 600
+    );
+  }
 }
 
-$('[data-doc]').forEach(b => b.onclick = () => showTab(b.dataset.doc));
-document.getElementById('close').onclick = closeDocs;
-addEventListener('keydown', e => e.key === 'Escape' && closeDocs());
-addEventListener('resize', fit);
+document.getElementById('close').addEventListener(
+  'click',
+  closeDocs
+);
 
-const demo = {
-  surname:'Игроков', name:'Иван', patronymic:'Тестович', sex:'МУЖ.',
-  birth:'01.01.1995', birthPlace:'г. Арзамас', number:'00 00 000000',
-  issuedBy:'УМВД России по Нижегородской области', issueDate:'28.04.2009', code:'000-000',
-  licBy:'ГАИ по Нижегородской области', licNumber:'00 00 000000',
-  categories:['A','B','C','D']
-};
-
-if (window.cef) cef.on('urban:document:show', (...args) => {
-  console.log('urban:document:show', args);
-  // тип документа и JSON ищем среди аргументов, остальное берём из demo
-  const json = args.find(a => typeof a === 'string' && a.trim().startsWith('{'));
-  let data = {};
-  try { if (json) data = JSON.parse(json); } catch (e) { console.log(e); }
-  openDocs(data, args.some(a => /lic|prav|driv/i.test(a) && a !== json) ? 'license' : 'passport');
+window.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    closeDocs();
+  }
 });
-else openDocs(demo);
+
+window.addEventListener('resize', fit);
+
+// Событие из исходного GreenTech PWN.
+if (
+  window.cef &&
+  typeof window.cef.on === 'function'
+) {
+  window.cef.on(
+    'urban:document:show',
+    showFromPawn
+  );
+}
 </script>
+
 </body>
 </html>
