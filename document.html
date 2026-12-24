@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Документы персонажа</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;user-select:none}
+html,body{height:100%;background:transparent;overflow:hidden;font-family:Arial,sans-serif;color:#1c1c24}
+#ui{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+button{font:bold 14px Arial;padding:9px 18px;border:0;border-radius:6px;background:#2a2f3a;color:#fff;cursor:pointer}
+button.on{background:#8b1e2d}
+button:focus-visible{outline:2px solid #fff}
+.doc{display:none;position:relative;overflow:hidden;box-shadow:0 20px 50px #000a}
+.doc.on{display:block}
+.doc::after{content:"игровой сервер";position:absolute;right:10px;bottom:5px;font:9px Arial;color:#0006}
+.photo{background:#cfd3da center/cover;border:1px solid #7776;display:flex;align-items:center;justify-content:center;color:#666;font-size:12px}
+small{display:block;font-size:9px;color:#8a4a55}
+b{display:block;font:bold 15px "Courier New",monospace;text-transform:uppercase;min-height:18px;border-bottom:1px solid #8a4a5540;margin-bottom:5px}
+
+#passport{width:470px;border-radius:10px;background:#fff}
+.page{padding:16px 22px;height:310px}
+.top{height:250px;box-shadow:inset 0 -18px 18px -14px #0003;border-bottom:3px double #8a4a5566;text-align:center}
+.top h1{font:bold 17px "Times New Roman",serif;letter-spacing:3px;color:#7a1f30;margin:6px 0 18px}
+.top div{text-align:left}
+.row{display:flex;gap:16px}
+.row>div{flex:1}
+#passport .photo{width:125px;height:165px;flex:none}
+.mrz{font:14px "Courier New",monospace;white-space:pre;margin-top:12px}
+.num{position:absolute;right:4px;top:200px;writing-mode:vertical-rl;font:bold 17px "Courier New",monospace;color:#a3202f}
+
+#license{width:560px;height:355px;border-radius:18px;padding:16px 20px;background:linear-gradient(135deg,#f5dbe2,#e8ecf6 50%,#f3d9e4)}
+#license{border:1px solid #fff9}
+#license h2{letter-spacing:1px;border-bottom:2px solid #8b1e2d55;padding-bottom:4px;font-size:18px;color:#8b1e2d;margin-bottom:12px}
+#license .photo{width:140px;height:185px;flex:none}
+#license b{font-size:13px;margin-bottom:2px;min-height:15px}
+.cats{display:flex;gap:6px;margin-top:12px}
+.cats span{width:56px;text-align:center;padding:6px 0;border:1px solid #8a4a5555;font:bold 14px Arial;color:#0003}
+.cats span.yes{color:#111;background:#fff9}
+</style>
+</head>
+<body>
+<div id="ui">
+  <section class="doc on" id="passport">
+    <div class="page top">
+      <h1>РОССИЙСКАЯ ФЕДЕРАЦИЯ</h1>
+      <div><small>Паспорт выдан</small><b data-f="issuedBy"></b></div>
+      <div class="row">
+        <div><small>Дата выдачи</small><b data-f="issueDate"></b></div>
+        <div><small>Код подразделения</small><b data-f="code"></b></div>
+      </div>
+    </div>
+    <div class="page">
+      <div class="row">
+        <div class="photo">ФОТО</div>
+        <div>
+          <small>Фамилия</small><b data-f="surname"></b>
+          <small>Имя</small><b data-f="name"></b>
+          <small>Отчество</small><b data-f="patronymic"></b>
+          <div class="row">
+            <div><small>Пол</small><b data-f="sex"></b></div>
+            <div><small>Дата рождения</small><b data-f="birth"></b></div>
+          </div>
+          <small>Место рождения</small><b data-f="birthPlace"></b>
+        </div>
+      </div>
+      <div class="mrz">RP&lt;&lt;GAME&lt;DOCUMENT&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
+    </div>
+    <div class="num" data-f="number"></div>
+  </section>
+
+  <section class="doc" id="license">
+    <h2>ВОДИТЕЛЬСКОЕ УДОСТОВЕРЕНИЕ</h2>
+    <div class="row">
+      <div class="photo">ФОТО</div>
+      <div>
+        <small>1. Фамилия</small><b data-f="surname"></b>
+        <small>2. Имя, отчество</small><b data-f="fullName"></b>
+        <small>3. Дата и место рождения</small><b data-f="birthFull"></b>
+        <div class="row">
+          <div><small>4a. Выдано</small><b data-f="licIssue"></b></div>
+          <div><small>4b. Действует до</small><b data-f="licExpire"></b></div>
+        </div>
+        <small>4c. Кем выдано</small><b data-f="licBy"></b>
+        <small>5. Номер</small><b data-f="licNumber"></b>
+      </div>
+    </div>
+    <div class="cats"></div>
+  </section>
+
+  <nav>
+    <button class="on" data-doc="passport">Паспорт</button>
+    <button data-doc="license">Права</button>
+    <button id="close">Закрыть (Esc)</button>
+  </nav>
+</div>
+
+<script>
+const $ = s => document.querySelectorAll(s);
+
+function showTab(id){
+  $('.doc').forEach(d => d.classList.toggle('on', d.id === id));
+  $('[data-doc]').forEach(b => b.classList.toggle('on', b.dataset.doc === id));
+}
+
+// Вызывается из клиента: openDocs({...}, 'passport' | 'license')
+function openDocs(data, tab = 'passport'){
+  const d = typeof data === 'string' ? JSON.parse(data) : data;
+  d.fullName = `${d.name || ''} ${d.patronymic || ''}`;
+  d.birthFull = `${d.birth || ''}, ${d.birthPlace || ''}`;
+  $('[data-f]').forEach(e => e.textContent = d[e.dataset.f] || '');
+  $('.photo').forEach(p => {
+    p.style.backgroundImage = d.photo ? `url("${d.photo}")` : '';
+    p.textContent = d.photo ? '' : 'ФОТО';
+  });
+  const have = d.categories || [];
+  document.querySelector('.cats').innerHTML = have.map(c => `<span class="yes">${c}</span>`).join('');
+  document.getElementById('ui').style.display = 'flex';
+  // Режим документа фиксируется при открытии: паспорт или ВУ.
+  $('[data-doc]').forEach(b => {
+    b.style.display = b.dataset.doc === tab ? 'none' : 'none';
+  });
+  showTab(tab);
+  fit();
+}
+
+function closeDocs(){
+  document.getElementById('ui').style.display = 'none';
+  if (window.cef) cef.emit('urban:document:close');
+}
+
+function fit(){
+  document.getElementById('ui').style.zoom = Math.min(1, innerHeight / 720, innerWidth / 600);
+}
+
+// Переключение между паспортом и ВУ отключено: тип задаёт команда /pass или /vu.
+document.getElementById('close').onclick = closeDocs;
+addEventListener('keydown', e => e.key === 'Escape' && closeDocs());
+addEventListener('resize', fit);
+
+const demo = {
+  surname:'Игроков', name:'Иван', patronymic:'Тестович', sex:'МУЖ.',
+  birth:'01.01.1995', birthPlace:'г. Арзамас', number:'00 00 000000',
+  issuedBy:'УМВД России по Нижегородской области', issueDate:'28.04.2009', code:'000-000',
+  licBy:'ГАИ по Нижегородской области', licNumber:'00 00 000000',
+  categories:['A','B','C','D']
+};
+
+if (window.cef) cef.on('urban:document:show', openDocs);
+else openDocs(demo); // предпросмотр в обычном браузере
+</script>
+</body>
+</html>
