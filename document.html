@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Документы персонажа</title>
+<link rel="stylesheet" href="document.css">
+</head>
+<body>
+<div id="ui">
+  <section class="doc on" id="passport">
+    <div class="page top">
+      <h1>РОССИЙСКАЯ ФЕДЕРАЦИЯ</h1>
+      <div><small>Паспорт выдан</small><b data-f="issuedBy"></b></div>
+      <div class="row">
+        <div><small>Дата выдачи</small><b data-f="issueDate"></b></div>
+        <div><small>Код подразделения</small><b data-f="code"></b></div>
+      </div>
+    </div>
+    <div class="page">
+      <div class="row">
+        <div class="photo">ФОТО</div>
+        <div>
+          <small>Фамилия</small><b data-f="surname"></b>
+          <small>Имя</small><b data-f="name"></b>
+          <small>Отчество</small><b data-f="patronymic"></b>
+          <div class="row">
+            <div><small>Пол</small><b data-f="sex"></b></div>
+            <div><small>Дата рождения</small><b data-f="birth"></b></div>
+          </div>
+          <small>Место рождения</small><b data-f="birthPlace"></b>
+        </div>
+      </div>
+      <div class="mrz">RP&lt;&lt;GAME&lt;DOCUMENT&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
+    </div>
+    <div class="num" data-f="number"></div>
+  </section>
+  <section class="doc" id="license">
+    <h2>ВОДИТЕЛЬСКОЕ УДОСТОВЕРЕНИЕ</h2>
+    <div class="row">
+      <div class="photo">ФОТО</div>
+      <div>
+        <small>1. Фамилия</small><b data-f="surname"></b>
+        <small>2. Имя, отчество</small><b data-f="fullName"></b>
+        <small>3. Дата и место рождения</small><b data-f="birthFull"></b>
+        <div class="row">
+          <div><small>4a. Выдано</small><b data-f="licIssue"></b></div>
+          <div><small>4b. Действует до</small><b data-f="licExpire"></b></div>
+        </div>
+        <small>4c. Кем выдано</small><b data-f="licBy"></b>
+        <small>5. Номер</small><b data-f="licNumber"></b>
+      </div>
+    </div>
+    <div class="cats"></div>
+    <div id="back"><table><thead><tr><th>9. Категория</th><th></th><th>10. С</th><th>11. До</th><th>12. Отметки</th></tr></thead><tbody></tbody></table></div>
+  </section>
+  <nav>
+    <button class="on" data-doc="passport">Паспорт</button>
+    <button data-doc="license">Права</button>
+    <button id="flip">Перевернуть права</button>
+    <button id="close">Закрыть (Esc)</button>
+  </nav>
+</div>
+<script src="document.js"></script>
+</body>
+</html>
