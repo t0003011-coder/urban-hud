@@ -84,14 +84,12 @@
       .filter(c => have.includes(c))
       .map(c => `<span class="yes">${c}</span>`).join('');
 
-    // На обороте показываем только реально полученные категории.
-    const backTable = document.querySelector('#back table');
-    backTable.style.display = have.length ? 'table' : 'none';
+    // На обороте всегда все категории A–D, даты — только у полученных.
     document.querySelector('#back tbody').innerHTML = categories
-      .filter(c => have.includes(c))
       .map(c => {
-        const start = d['cat' + c + 'Issue'] || '';
-        const end = d['cat' + c + 'Expire'] || '';
+        const owned = have.includes(c);
+        const start = owned ? d['cat' + c + 'Issue'] || '' : '';
+        const end = owned ? d['cat' + c + 'Expire'] || '' : '';
         return `<tr><td>${c}</td><td><svg viewBox="0 0 52 30">${icons[c]}</svg></td><td>${start}</td><td>${end}</td></tr>`;
       }).join('');
   }
