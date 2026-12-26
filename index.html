@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -7,27 +8,65 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
 <div class="hud">
+
   <div class="top">
     <div class="brand">
       <div class="logo">URBAN</div>
       <div class="subtitle">ONLINE</div>
     </div>
-    <div class="player"><span id="playerName">PLAYER</span> <span class="player-id">| ID: <b id="playerId">1</b></span></div>
+
+    <div class="player">
+      <span id="playerName">PLAYER</span>
+      <span class="player-id">| ID: <b id="playerId">--</b></span>
+    </div>
   </div>
-  <div class="money"><span class="ruble">₽</span> <span id="money">150 000</span></div>
+
+  <div class="money">
+    <span class="ruble">₽</span>
+    <span id="money">--</span>
+  </div>
+
   <div class="bars">
+
     <div class="bar-row">
-      <div class="icon hp-icon"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12h2l1.3-2.5 1.5 5 1.2-2.5H16" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
-      <div class="bar"><div class="hp" id="healthBar"></div></div>
+      <div class="icon hp-icon">
+        <svg viewBox="0 0 24 24" width="20" height="20">
+          <path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11Z"
+          fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M8 12h2l1.3-2.5 1.5 5 1.2-2.5H16"
+          fill="none" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+      </div>
+
+      <div class="bar">
+        <div class="hp" id="healthBar"></div>
+      </div>
     </div>
+
     <div class="bar-row">
-      <div class="icon armor-icon"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M8 3 4 6 2.5 13l3 1.5L7 11v10h10V11l1.5 3.5 3-1.5L20 6l-4-3-4 3-4-3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 6v15" stroke="currentColor" stroke-width="1.5"/></svg></div>
-      <div class="bar"><div class="armor" id="armorBar"></div></div>
+      <div class="icon armor-icon">
+        <svg viewBox="0 0 24 24" width="20" height="20">
+          <path d="M8 3 4 6 2.5 13l3 1.5L7 11v10h10V11l1.5 3.5 3-1.5L20 6l-4-3-4 3-4-3Z"
+          fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linejoin="round"/>
+          <path d="M12 6v15" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+      </div>
+
+      <div class="bar">
+        <div class="armor" id="armorBar"></div>
+      </div>
     </div>
+
   </div>
+
   <div class="time" id="time">00:00:00</div>
+
 </div>
+
 <script src="script.js"></script>
+
 </body>
 </html>
