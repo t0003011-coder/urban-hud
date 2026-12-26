@@ -1,3 +1,4 @@
+
 (() => {
   const $ = s => document.querySelectorAll(s);
   const ui = document.getElementById('ui');
@@ -27,6 +28,54 @@
     $('.doc').forEach(d => d.classList.toggle('on', d.id === id));
   }
 
+  // Определение папки GitHub по ID скина.
+  function getSkinPhotoUrl(skinId) {
+    const id = Number(skinId);
+
+    if (!Number.isInteger(id) || id < 1 || id > 300) {
+      return '';
+    }
+
+    let folder;
+
+    if (id <= 100) {
+      folder = 'skins';
+    } else if (id <= 200) {
+      folder = 'skins2';
+    } else {
+      folder = 'skins3';
+    }
+
+    return `https://raw.githubusercontent.com/t0003011-coder/urban-hud/main/${folder}/${id}.png`;
+  }
+
+  // Загрузка фотографии.
+  function applySkinPhoto(photo, skinId) {
+    const photoUrl = getSkinPhotoUrl(skinId);
+
+    photo.style.backgroundImage = '';
+    photo.textContent = 'ФОТО';
+
+    if (!photoUrl) return;
+
+    const image = new Image();
+
+    image.onload = () => {
+      photo.style.backgroundImage = `url("${photoUrl}")`;
+      photo.style.backgroundSize = 'cover';
+      photo.style.backgroundPosition = 'center';
+      photo.textContent = '';
+    };
+
+    image.onerror = () => {
+      photo.style.backgroundImage = '';
+      photo.textContent = 'ФОТО';
+      console.error('Не удалось загрузить фотографию скина:', photoUrl);
+    };
+
+    image.src = photoUrl;
+  }
+
   function setFields(data) {
     const d = {...demo, ...(data || {})};
 
@@ -43,32 +92,9 @@
       el.textContent = value == null ? '' : String(value);
     });
 
-    // Фотография скина с GitHub.
-    const skinId = Number(d.skinId);
-    const photoUrl = Number.isInteger(skinId) && skinId >= 0 && skinId <= 299
-      ? `https://raw.githubusercontent.com/t0003011-coder/urban-hud/main/skins/${skinId}.png`
-      : '';
-
+    // Фотография текущего скина на паспорте и правах.
     $('.photo').forEach(photo => {
-      photo.style.backgroundImage = '';
-      photo.textContent = 'ФОТО';
-
-      if (!photoUrl) return;
-
-      const image = new Image();
-
-      image.onload = () => {
-        photo.style.backgroundImage = `url("${photoUrl}")`;
-        photo.textContent = '';
-      };
-
-      image.onerror = () => {
-        photo.style.backgroundImage = '';
-        photo.textContent = 'ФОТО';
-        console.error('Не удалось загрузить скин:', photoUrl);
-      };
-
-      image.src = photoUrl;
+      applySkinPhoto(photo, d.skinId);
     });
 
     const have = Array.isArray(d.categories) ? d.categories : [];
