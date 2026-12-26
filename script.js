@@ -1,44 +1,95 @@
+
 (function () {
-  const byId = (id) => document.getElementById(id);
-  const clamp = (value) => Math.max(0, Math.min(100, Number(value) || 0));
+    const byId = (id) => document.getElementById(id);
 
-  function updateHud(data) {
-    if (!data) return;
-    // Accept either one object or positional values from cef_emit_event.
-    if (Array.isArray(data)) {
-      data = { name: data[0], id: data[1], money: data[2], health: data[3], armor: data[4] };
+    function setText(id, value) {
+        const el = byId(id);
+        if (el && value !== undefined && value !== null) {
+            el.textContent = String(value);
+        }
     }
-    if (data.name !== undefined) byId('playerName').textContent = String(data.name);
-    if (data.id !== undefined) byId('playerId').textContent = String(data.id);
-    if (data.money !== undefined) byId('money').textContent = Math.trunc(Number(data.money) || 0).toLocaleString('ru-RU').replace(/\u00a0/g, ' ');
-    if (data.health !== undefined) byId('healthBar').style.width = clamp(data.health) + '%';
-    if (data.armor !== undefined) byId('armorBar').style.width = clamp(data.armor) + '%';
-  }
 
-  function updateClock() {
-    const now = new Date();
-    byId('time').textContent = [now.getHours(), now.getMinutes(), now.getSeconds()]
-      .map((v) => String(v).padStart(2, '0')).join(':');
-  }
-  updateClock();
-  setInterval(updateClock, 1000);
+    function setBar(id, value) {
+        const el = byId(id);
+        if (!el || value === undefined || value === null) return;
 
-  // Standard SA-MP CEF browser event API.
-  if (window.cef && typeof window.cef.on === 'function') {
-    window.cef.on('hud:update', function (name, id, money, health, armor) {
-      if (arguments.length === 1 && name && typeof name === 'object') updateHud(name);
-      else updateHud([name, id, money, health, armor]);
-    });
-    window.cef.on('hud:show', function () {
-      document.querySelector('.hud').style.display = 'block';
-    });
-    window.cef.on('hud:hide', function () {
-      document.querySelector('.hud').style.display = 'none';
-    });
-  }
+        const number = Number(value);
+        if (!Number.isFinite(number)) return;
 
-  // Handy for testing in a normal browser; harmless in CEF.
-  window.urbanHudUpdate = updateHud;
+        el.style.width = Math.max(0, Math.min(100, number)) + '%';
+    }
+
+    function updateHud(data) {
+        if (!data) return;
+
+        if (Array.isArray(data)) {
+            data = {
+                name: data[0],
+                id: data[1],
+                money: data[2],
+                health: data[3],
+                armor: data[4]
+            };
+        }
+
+        if (typeof data !== 'object') return;
+
+        setText('playerName', data.name);
+        setText('playerId', data.id);
+
+        if (data.money !== undefined && data.money !== null) {
+            const money = Number(data.money);
+
+            if (Number.isFinite(money)) {
+                setText(
+                    'money',
+                    Math.trunc(money).toLocaleString('ru-RU')
+                );
+            }
+        }
+
+        setBar('healthBar', data.health);
+        setBar('armorBar', data.armor);
+    }
+
+    function updateClock() {
+        const el = byId('time');
+        if (!el) return;
+
+        const now = new Date();
+
+        el.textContent = [
+            now.getHours(),
+            now.getMinutes(),
+            now.getSeconds()
+        ].map(v => String(v).padStart(2, '0')).join(':');
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    if (window.cef && typeof window.cef.on === 'function') {
+
+        window.cef.on('hud:update', function () {
+            if (arguments.length === 1) {
+                updateHud(arguments[0]);
+            } else {
+                updateHud(Array.from(arguments));
+            }
+        });
+
+        window.cef.on('hud:show', function () {
+            const hud = document.querySelector('.hud');
+            if (hud) hud.style.display = 'block';
+        });
+
+        window.cef.on('hud:hide', function () {
+            const hud = document.querySelector('.hud');
+            if (hud) hud.style.display = 'none';
+        });
+    }
+
+    window.urbanHudUpdate = updateHud;
+
+    console.log('[URBAN HUD] JavaScript initialized');
 })();
-
-проверь а то окно выбора спавна не появляется
