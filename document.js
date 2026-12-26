@@ -8,8 +8,8 @@
     birth:'01.01.1995', birthPlace:'г. Арзамас', number:'00 00 000000',
     issuedBy:'УМВД России по Нижегородской области', issueDate:'28.04.2009', code:'000-000',
     licBy:'ГАИ по Нижегородской области', licNumber:'00 00 000000',
-    licIssue:'28.04.2009', licExpire:'28.04.2019', categories:['A','B','C','D'],
-    skinId:1
+    licIssue:'28.04.2009', licExpire:'28.04.2019',
+    categories:['A','B','C','D'], skinId:1
   };
 
   const categories = ['A','B','C','D'];
@@ -31,65 +31,45 @@
     const d = {...demo, ...(data || {})};
 
     const sexValue = String(d.sex || '').trim().toLowerCase();
+    if (['2','м','муж','муж.','male'].includes(sexValue)) d.sex = 'Муж';
+    else if (['1','ж','жен','жен.','female'].includes(sexValue)) d.sex = 'Жен';
 
-    if (['2', 'м', 'муж', 'муж.', 'male'].includes(sexValue)) d.sex = 'Муж';
-    else if (['1', 'ж', 'жен', 'жен.', 'female'].includes(sexValue)) d.sex = 'Жен';
-
-    d.owner = [d.surname, d.name, d.patronymic].filter(Boolean).join(' ');
-    d.fullName = [d.name, d.patronymic].filter(Boolean).join(' ');
-    d.birthFull = [d.birth, d.birthPlace].filter(Boolean).join(', ');
+    d.owner = [d.surname,d.name,d.patronymic].filter(Boolean).join(' ');
+    d.fullName = [d.name,d.patronymic].filter(Boolean).join(' ');
+    d.birthFull = [d.birth,d.birthPlace].filter(Boolean).join(', ');
 
     $('[data-f]').forEach(el => {
       const value = d[el.dataset.f];
       el.textContent = value == null ? '' : String(value);
     });
 
-    // Загрузка фотографии текущего скина.
+    // Фотография скина с GitHub.
     const skinId = Number(d.skinId);
-    const photoPaths = [];
+    const photoUrl = Number.isInteger(skinId) && skinId >= 0 && skinId <= 299
+      ? `https://raw.githubusercontent.com/t0003011-coder/urban-hud/main/skins/${skinId}.png`
+      : '';
 
-    if (d.photo) {
-      photoPaths.push(String(d.photo));
-    }
-
-    if (Number.isInteger(skinId) && skinId >= 0 && skinId <= 299) {
-      photoPaths.push(
-        `assets/img/documents/passport/skins/${skinId}.png`,
-        `skins/${skinId}.png`,
-        `../skins/${skinId}.png`,
-        `../../skins/${skinId}.png`,
-        `../../../skins/${skinId}.png`
-      );
-    }
-
-    function applySkinPhoto(photo, paths) {
+    $('.photo').forEach(photo => {
       photo.style.backgroundImage = '';
       photo.textContent = 'ФОТО';
 
-      const tryPath = index => {
-        if (index >= paths.length) return;
+      if (!photoUrl) return;
 
-        const path = paths[index];
-        const image = new Image();
+      const image = new Image();
 
-        image.onload = () => {
-          photo.style.backgroundImage = `url("${image.src}")`;
-          photo.textContent = '';
-        };
-
-        image.onerror = () => tryPath(index + 1);
-
-        try {
-          image.src = new URL(path, document.baseURI).href;
-        } catch (error) {
-          tryPath(index + 1);
-        }
+      image.onload = () => {
+        photo.style.backgroundImage = `url("${photoUrl}")`;
+        photo.textContent = '';
       };
 
-      tryPath(0);
-    }
+      image.onerror = () => {
+        photo.style.backgroundImage = '';
+        photo.textContent = 'ФОТО';
+        console.error('Не удалось загрузить скин:', photoUrl);
+      };
 
-    $('.photo').forEach(photo => applySkinPhoto(photo, photoPaths));
+      image.src = photoUrl;
+    });
 
     const have = Array.isArray(d.categories) ? d.categories : [];
     const cats = document.querySelector('.cats');
@@ -98,7 +78,6 @@
       .filter(c => have.includes(c))
       .map(c => `<span class="yes">${c}</span>`).join('');
 
-    // На обороте все категории A–D, даты — только у полученных.
     document.querySelector('#back tbody').innerHTML = categories
       .map(c => {
         const owned = have.includes(c);
@@ -128,8 +107,8 @@
     d.issuedBy = args[5] || demo.issuedBy;
     d.number = args[6] || '';
 
-    d.categories = args.slice(7, 11)
-      .map((value, index) => /получена/i.test(String(value || '')) ? categories[index] : '')
+    d.categories = args.slice(7,11)
+      .map((value,index) => /получена/i.test(String(value || '')) ? categories[index] : '')
       .filter(Boolean);
 
     d.birth = args[11] || '';
@@ -161,12 +140,10 @@
     const parsed = typeof data === 'string' && data ? JSON.parse(data) : data;
 
     setFields(parsed || demo);
-
     license.classList.remove('flip');
     ui.style.display = 'flex';
 
     showDocument(tab);
-
     fit();
   }
 
@@ -188,7 +165,7 @@
     if (event.key === 'Escape') closeDocs();
 
     if (
-      (event.key === 'e' || event.key === 'E' || event.key === 'у' || event.key === 'У') &&
+      ['e','E','у','У'].includes(event.key) &&
       ui.style.display !== 'none' &&
       license.classList.contains('on')
     ) {
