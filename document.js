@@ -71,8 +71,11 @@
   function setFields(data) {
     const d = {...demo, ...(data || {})};
 
-    // Формат номера аккаунта: 1 -> 001, 22 -> 022, 50 -> 050.
-    d.accountNumber = String(d.number || '').padStart(3, '0');
+    // Номер аккаунта: 1 -> 001, 22 -> 022, 50 -> 050.
+    const rawAccountNumber = String(d.number ?? '').trim();
+    d.accountNumber = /^\d+$/.test(rawAccountNumber)
+      ? rawAccountNumber.padStart(3, '0')
+      : '';
 
     const sexValue = String(d.sex || '').trim().toLowerCase();
 
@@ -126,7 +129,9 @@
     d.patronymic = args[3] || '';
     d.birthPlace = args[4] || demo.birthPlace;
     d.issuedBy = args[5] || demo.issuedBy;
-    d.number = args[6] || '';
+
+    // В args[6] должен приходить числовой ID аккаунта.
+    d.number = args[6] ?? '';
 
     d.categories = args.slice(7,11)
       .map((value,index) => /получена/i.test(String(value || '')) ? categories[index] : '')
