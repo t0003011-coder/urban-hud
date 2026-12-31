@@ -25,7 +25,6 @@ b{display:block;font:bold 15px "Courier New",monospace;text-transform:uppercase;
 #license h2{letter-spacing:1px;border-bottom:2px solid #8b1e2d55;padding-bottom:4px;font-size:18px;color:#8b1e2d;margin-bottom:12px}
 #license .photo{width:140px;height:185px;flex:none}
 #license b{font-size:13px;margin-bottom:2px;min-height:15px}
-#license .num{right:8px;top:auto;bottom:12px;z-index:5;font-size:15px}
 .cats{display:flex;gap:6px;margin-top:12px}
 .cats span{width:56px;text-align:center;padding:6px 0;border:1px solid #8a4a5555;font:bold 14px Arial;color:#0003}
 .cats span.yes{color:#111;background:#fff9}
