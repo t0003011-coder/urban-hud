@@ -6,7 +6,7 @@
 
   const demo = {
     surname:'Игроков', name:'Иван', patronymic:'Тестович', sex:'МУЖ.',
-    birth:'01.01.1995', birthPlace:'г. Арзамас', number:'00 00 000000',
+    birth:'01.01.1995', birthPlace:'г. Арзамас', number:'1',
     issuedBy:'УМВД России по Нижегородской области', issueDate:'28.04.2009', code:'000-000',
     licBy:'ГАИ по Нижегородской области', licNumber:'00 00 000000',
     licIssue:'28.04.2009', licExpire:'28.04.2019',
@@ -31,19 +31,13 @@
   function getSkinPhotoUrl(skinId) {
     const id = Number(skinId);
 
-    if (!Number.isInteger(id) || id < 1 || id > 300) {
-      return '';
-    }
+    if (!Number.isInteger(id) || id < 1 || id > 300) return '';
 
     let folder;
 
-    if (id <= 100) {
-      folder = 'skins';
-    } else if (id <= 200) {
-      folder = 'skins2';
-    } else {
-      folder = 'skins3';
-    }
+    if (id <= 100) folder = 'skins';
+    else if (id <= 200) folder = 'skins2';
+    else folder = 'skins3';
 
     return `https://raw.githubusercontent.com/t0003011-coder/urban-hud/main/${folder}/${id}.png`;
   }
@@ -77,13 +71,13 @@
   function setFields(data) {
     const d = {...demo, ...(data || {})};
 
+    // Формат номера аккаунта: 1 -> 001, 22 -> 022, 50 -> 050.
+    d.accountNumber = String(d.number || '').padStart(3, '0');
+
     const sexValue = String(d.sex || '').trim().toLowerCase();
 
-    if (['2','м','муж','муж.','male'].includes(sexValue)) {
-      d.sex = 'Муж';
-    } else if (['1','ж','жен','жен.','female'].includes(sexValue)) {
-      d.sex = 'Жен';
-    }
+    if (['2','м','муж','муж.','male'].includes(sexValue)) d.sex = 'Муж';
+    else if (['1','ж','жен','жен.','female'].includes(sexValue)) d.sex = 'Жен';
 
     d.owner = [d.surname,d.name,d.patronymic].filter(Boolean).join(' ');
     d.fullName = [d.name,d.patronymic].filter(Boolean).join(' ');
@@ -132,8 +126,6 @@
     d.patronymic = args[3] || '';
     d.birthPlace = args[4] || demo.birthPlace;
     d.issuedBy = args[5] || demo.issuedBy;
-
-    // Номер аккаунта для паспорта и водительского удостоверения.
     d.number = args[6] || '';
 
     d.categories = args.slice(7,11)
