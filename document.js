@@ -28,7 +28,6 @@
     $('.doc').forEach(d => d.classList.toggle('on', d.id === id));
   }
 
-  // Определение папки GitHub по ID скина.
   function getSkinPhotoUrl(skinId) {
     const id = Number(skinId);
 
@@ -49,7 +48,6 @@
     return `https://raw.githubusercontent.com/t0003011-coder/urban-hud/main/${folder}/${id}.png`;
   }
 
-  // Загрузка фотографии.
   function applySkinPhoto(photo, skinId) {
     const photoUrl = getSkinPhotoUrl(skinId);
 
@@ -80,8 +78,12 @@
     const d = {...demo, ...(data || {})};
 
     const sexValue = String(d.sex || '').trim().toLowerCase();
-    if (['2','м','муж','муж.','male'].includes(sexValue)) d.sex = 'Муж';
-    else if (['1','ж','жен','жен.','female'].includes(sexValue)) d.sex = 'Жен';
+
+    if (['2','м','муж','муж.','male'].includes(sexValue)) {
+      d.sex = 'Муж';
+    } else if (['1','ж','жен','жен.','female'].includes(sexValue)) {
+      d.sex = 'Жен';
+    }
 
     d.owner = [d.surname,d.name,d.patronymic].filter(Boolean).join(' ');
     d.fullName = [d.name,d.patronymic].filter(Boolean).join(' ');
@@ -92,7 +94,6 @@
       el.textContent = value == null ? '' : String(value);
     });
 
-    // Фотография текущего скина на паспорте и правах.
     $('.photo').forEach(photo => {
       applySkinPhoto(photo, d.skinId);
     });
@@ -120,8 +121,8 @@
   }
 
   // Аргументы Pawn: type, surname, name, patronymic, birthplace, issuer,
-  // account name/number, A, B, C, D, birth, sex, passport issue date,
-  // passport code, VU issue, VU expiry, даты категорий A-D, номер ВУ, skin ID.
+  // account number, A, B, C, D, birth, sex, passport issue date,
+  // passport code, VU issue, VU expiry, category dates A-D, VU number, skin ID.
   function showFromPawn(...args) {
     const d = {...demo};
     const type = String(args[0] || '').toLowerCase();
@@ -131,6 +132,8 @@
     d.patronymic = args[3] || '';
     d.birthPlace = args[4] || demo.birthPlace;
     d.issuedBy = args[5] || demo.issuedBy;
+
+    // Номер аккаунта для паспорта и водительского удостоверения.
     d.number = args[6] || '';
 
     d.categories = args.slice(7,11)
