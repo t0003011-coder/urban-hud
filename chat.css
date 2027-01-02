@@ -1,0 +1,28 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  color-scheme: dark;
+  --accent: #e53945;
+  --text: #f4f5f7;
+  --muted: rgba(235,238,243,.58);
+  --glass: rgba(22,24,28,.70);
+}
+* { box-sizing: border-box; }
+html, body { width:100%; height:100%; margin:0; overflow:hidden; background:transparent; }
+body { font-family: Inter, Arial, sans-serif; color:var(--text); }
+#urban-chat { position:absolute; left:2.4vw; top:4.2vh; width:min(510px, 42vw); pointer-events:none; }
+.messages { display:flex; flex-direction:column; align-items:flex-start; gap:5px; max-height:36vh; overflow:hidden; padding:2px 4px 10px; }
+.message { display:flex; align-items:baseline; gap:8px; max-width:100%; padding:5px 9px; border-radius:7px; color:rgba(248,249,251,.96); font-size:13px; line-height:1.4; font-weight:500; text-shadow:0 1px 2px rgba(0,0,0,.75); background:rgba(12,14,17,.26); overflow-wrap:anywhere; }
+.message-text { min-width:0; }
+.message.system { color:#e7e9ed; background:rgba(20,23,27,.48); }
+.message.system .message-icon { color:#e65a62; font-size:11px; }
+.message.error { color:#ff858b; background:rgba(50,13,17,.52); }
+.message.error .message-icon { color:#ff5965; }
+.message.success .message-icon { color:#8bd6a5; }
+.message .repeat { margin-left:3px; color:#fff; opacity:.72; font-size:11px; font-weight:700; }
+.input-shell { display:flex; align-items:center; gap:10px; width:100%; height:43px; margin-top:7px; padding:0 13px; border:1px solid rgba(255,255,255,.13); border-radius:10px; background:var(--glass); box-shadow:0 8px 28px rgba(0,0,0,.22), inset 0 1px rgba(255,255,255,.045); backdrop-filter:blur(13px); -webkit-backdrop-filter:blur(13px); pointer-events:auto; }
+.input-mark { color:var(--accent); font-size:23px; line-height:1; font-weight:600; }
+#chat-input { flex:1; min-width:0; height:100%; padding:0; border:0; outline:0; background:transparent; color:#fff; font:500 13px Inter, Arial, sans-serif; }
+#chat-input::placeholder { color:rgba(235,238,243,.48); }
+.input-hint { color:rgba(235,238,243,.38); font-size:9px; font-weight:700; letter-spacing:.8px; }
+@media (max-width:700px) { #urban-chat { width: min(92vw,510px); left:3vw; top:3vh; } }

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>URBAN RolePlay — Chat</title>
+  <link rel="stylesheet" href="chat.css">
+</head>
+<body>
+  <main id="urban-chat" aria-label="Игровой чат">
+    <section id="messages" class="messages" aria-live="polite">
+      <div class="message system"><span class="message-icon">◆</span><span class="message-text">Добро пожаловать на URBAN RolePlay.</span></div>
+    </section>
+    <form id="chat-form" class="input-shell" autocomplete="off">
+      <span class="input-mark">›</span>
+      <input id="chat-input" type="text" maxlength="144" placeholder="Введите сообщение..." aria-label="Введите сообщение">
+      <span class="input-hint">ENTER</span>
+    </form>
+  </main>
+  <script src="chat.js"></script>
+</body>
+</html>
